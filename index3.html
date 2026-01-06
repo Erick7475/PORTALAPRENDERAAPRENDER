@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Aprender a Aprender – 3 Pasos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0f172a;
+    --card:#111827;
+    --accent:#38bdf8;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#060217,#0f262a);
+    color:var(--text);
+    line-height:1.7;
+}
+
+header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+header p{
+    max-width:750px;
+    font-size:1.1rem;
+    color:var(--muted);
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+.section{
+    margin-bottom:80px;
+}
+
+.section-title{
+    font-size:2rem;
+    margin-bottom:15px;
+    color:var(--accent);
+}
+
+.section-sub{
+    color:var(--muted);
+    max-width:800px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 60px rgba(0,0,0,.6);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:var(--accent);
+}
+
+.card ul{
+    padding-left:18px;
+}
+
+.card li{
+    margin-bottom:8px;
+}
+
+.highlight{
+    background:rgba(56,189,248,.15);
+    border-left:4px solid var(--accent);
+    padding:20px;
+    border-radius:12px;
+    margin-top:30px;
+}
+
+.quote{
+    font-style:italic;
+    color:var(--muted);
+    margin-top:20px;
+}
+
+.video{
+    margin-top:40px;
+    background:#020617;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    border:2px dashed #1e293b;
+}
+
+.video span{
+    color:var(--muted);
+}
+
+.video iframe{
+    width:100%;
+    max-width:900px;
+    height:500px;
+    border-radius:12px;
+    border:none;
+}
+
+
+footer{
+    background:#020617;
+    padding:40px 20px;
+    text-align:center;
+    color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>📘 3 pasos para<br>APRENDER A APRENDER</h1>
+        <p>
+            De niño no fui un buen estudiante y me quejaba mucho del sistema educativo.
+            Como muchos neurodivergentes, entendí que debía crear mi propio método.
+            Inspirado por Matrix, estos son los pasos que me
+            ayudaron a aprender de verdad.
+        </p>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- PASO 1 -->
+    <section class="section">
+        <h2 class="section-title">Paso 1: Entender los fundamentos</h2>
+        <p class="section-sub">
+            El objetivo es identificar reglas y conceptos clave y guardarlos en la
+            memoria semántica: nuestro diccionario mental.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>🔍 Pregunta e investiga</h3>
+                <ul>
+                    <li>No hay preguntas estúpidas</li>
+                    <li>Si no te gusta la respuesta, cambia la pregunta</li>
+                    <li>La curiosidad mantiene la disciplina</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>⚔️ Los 6 caballeros</h3>
+                <p>Activa tu curiosidad usando:</p>
+                <ul>
+                    <li>¿Qué?</li>
+                    <li>¿Quién?</li>
+                    <li>¿Cómo?</li>
+                    <li>¿Cuándo?</li>
+                    <li>¿Dónde?</li>
+                    <li>¿Por qué?</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🛡️ El escudero</h3>
+                <p>
+                    <strong>¿En qué se parece a algo que ya sé?</strong><br>
+                    Úsalo con cuidado para evitar sesgos de confirmación.
+                </p>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <strong>Ejemplo:</strong> aprender a conducir comienza con preguntas que
+            despiertan interés y propósito, como el tipo de auto que te gustaría manejar.
+        </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="section">
+        <h2 class="section-title">Paso 2: Practicar en ambientes controlados</h2>
+        <p class="section-sub">
+            Aquí el conocimiento se guarda en la memoria de trabajo, la que usamos
+            automáticamente. Al cerebro le encanta ahorrar energía.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>🎯 Practica sin distracciones</h3>
+                <p>
+                    Divide los problemas y resuélvelos uno por uno en entornos seguros
+                    y controlados.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🚗 Ejemplo</h3>
+                <p>
+                    Aprender a conducir en un lugar vacío donde hay miedo, pero control.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🏫 Ambientes reales</h3>
+                <p>
+                    Challenges y ejercicios bien diseñados.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="section">
+        <h2 class="section-title">Paso 3: Llevarlo a la realidad</h2>
+        <p class="section-sub">
+            Aplica, falla, reflexiona y rodéate de los mejores.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>🔁 Retroalimentación</h3>
+                <ul>
+                    <li>¿Qué hice bien?</li>
+                    <li>¿Qué puedo mejorar?</li>
+                    <li>¿Qué debo dejar de hacer?</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>👥 Rodéate de expertos</h3>
+                <p>
+                    Sigue a quienes explican fácil lo difícil y aléjate de quienes
+                    complican lo simple.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🧠 Enseñar es aprender</h3>
+                <p>
+                    Explicar a otros fuerza nuevas perspectivas y elimina sesgos.
+                </p>
+            </div>
+        </div>
+
+        <p class="quote">
+            “Si no lo puedes explicar de forma sencilla, no lo has entendido bien.”
+            — Albert Einstein
+        </p>
+    </section>
+
+    <!-- BONUS -->
+    <section class="section">
+        <h2 class="section-title">🎁 Bonus</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>⏳ Procrastinador</h3>
+                <p>
+                    No esperes motivación. Actúa, equivócate y aprende.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>⚖️ Autoexigente</h3>
+                <p>
+                    La perfección no existe. Respira, analiza y sigue.
+                </p>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <strong>Recuerda:</strong> date un premio. Nadie mejor que tú sabe
+            lo que te ha costado.
+        </div>
+    </section>
+
+<!-- VIDEO -->
+<section class="section">
+    <h2 class="section-title">🎥 Video</h2>
+    <div class="video">
+        <iframe 
+            src="https://www.youtube.com/embed/QJD6mT8u6fA"
+            title="YouTube video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+
+
+</div>
+
+<footer>
+    Hecho para aprender con disciplina, curiosidad y amor ❤️
+</footer>
+
+</body>
+</html>

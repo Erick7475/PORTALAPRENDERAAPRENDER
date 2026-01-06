@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portal Interactivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Orbitron',sans-serif; }
+html, body { height:100%; overflow:hidden; display:flex; justify-content:center; align-items:center; }
+
+/* Fondo editable */
+#fondo {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    z-index:-2;
+}
+
+/* Cuadro de información */
+#info {
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:80%;
+    max-width:800px;
+    background: rgba(0,0,0,0.6);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,255,255,0.3);
+    color:white;
+    text-align:center;
+    z-index:3;
+}
+
+/* Portal irregular */
+.portal {
+    width:250px;
+    height:250px;
+    position:relative;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 80px #ff00ff, 0 0 100px #00ffff;
+    animation:pulsePortal 2s infinite alternate;
+    background: conic-gradient(from 0deg, #aa95b3, #000000, #fc1414, #00ffff);
+    clip-path: polygon(
+        50% 0%, 65% 10%, 80% 25%, 90% 50%, 80% 75%, 65% 90%, 50% 100%, 35% 90%, 20% 75%, 10% 50%, 20% 25%, 35% 10%
+    );
+    z-index:1;
+}
+
+.portal:hover {
+    transform: scale(1.2);
+    box-shadow:0 0 120px #ff00ff, 0 0 140px #00ffff;
+}
+
+/* Animación deformación */
+@keyframes pulsePortal {
+    0% { clip-path: polygon(50% 0%, 65% 10%, 80% 25%, 90% 50%, 80% 75%, 65% 90%, 50% 100%, 35% 90%, 20% 75%, 10% 50%, 20% 25%, 35% 10%); }
+    50% { clip-path: polygon(50% 0%, 68% 12%, 78% 28%, 92% 52%, 82% 78%, 62% 88%, 50% 100%, 32% 88%, 18% 78%, 8% 52%, 22% 28%, 32% 12%); }
+    100% { clip-path: polygon(50% 0%, 65% 10%, 80% 25%, 90% 50%, 80% 75%, 65% 90%, 50% 100%, 35% 90%, 20% 75%, 10% 50%, 20% 25%, 35% 10%); }
+}
+
+.portal-text {
+    position:absolute;
+    color:white;
+    font-size:28px;
+    text-align:center;
+    animation: glow 1.5s infinite alternate;
+    z-index:2;
+}
+
+@keyframes glow {
+    0% { text-shadow:0 0 10px #fff,0 0 20px #ff0,0 0 30px #0ff; }
+    100% { text-shadow:0 0 20px #fff,0 0 40px #f0f,0 0 60px #0ff; }
+}
+
+/* Partículas */
+.particle {
+    position:absolute;
+    width:6px;
+    height:6px;
+    background: rgba(255,255,255,0.8);
+    border-radius:50%;
+    pointer-events:none;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    50% { transform: translateY(-200px) rotate(180deg); opacity:0.5; }
+    100% { transform: translateY(0) rotate(360deg); opacity:1; }
+}
+
+/* Flash al entrar */
+.flash {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: radial-gradient(circle,#fff 0%, transparent 70%);
+    opacity:0;
+    pointer-events:none;
+    animation: flashAnim 0.8s ease forwards;
+    z-index:5;
+}
+
+@keyframes flashAnim {
+    0% { opacity:1; transform:scale(0.5); }
+    100% { opacity:0; transform:scale(2); }
+}
+</style>
+</head>
+<body>
+
+<!-- Fondo editable -->
+<div id="fondo" style="background-image:url('libros.jpg');"></div>
+
+<!-- Cuadro de información -->
+<div id="info">
+    <h2>Bienvenido al Portal</h2>
+    <p>Pulsa el portal para viajar al blog resumido  aprender a aprender contenido fue creador por ERICK basado en experiencias y bases cientificas metodos de estudios etc.</p>
+</div>
+
+<!-- Portal -->
+<div class="portal" onclick="entrarPortal()">
+    <div class="portal-text">APRENDER</div>
+</div>
+
+<script>
+// Crear partículas
+const portal = document.querySelector('.portal');
+for(let i=0; i<50; i++){
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random()*250+'px';
+    p.style.top = Math.random()*250+'px';
+    p.style.animationDuration = (2+Math.random()*3)+'s';
+    portal.appendChild(p);
+}
+
+// Función al entrar
+function entrarPortal(){
+    const flash = document.createElement('div');
+    flash.classList.add('flash');
+    document.body.appendChild(flash);
+    setTimeout(()=>{ window.location.href='index3.html'; },800);
+}
+</script>
+
+</body>
+</html>
